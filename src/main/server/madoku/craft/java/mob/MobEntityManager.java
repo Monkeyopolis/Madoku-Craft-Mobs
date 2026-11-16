@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import madoku.craft.mixin.mob.CreeperAccessor;
 import madoku.craft.mixin.mob.CreeperPoweredAccessor;
 import madoku.craft.mixin.mob.MobExperienceAccessor;
+import madoku.craft.java.core.entityvariant.EntityVariantIdentity;
 import madoku.craft.java.core.json.JSONAPIManager;
 import madoku.craft.java.core.runtime.AdaptiveIntervalAPIManager;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -60,6 +61,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.function.ToDoubleFunction;
@@ -2230,6 +2232,37 @@ public final class MobEntityManager {
 		return storedVariant.isBlank()
 			? EntityConfigManager.resolvePrimaryVariantKeyForRuntime(root(fileKey))
 			: storedVariant;
+	}
+
+	public static Optional<EntityVariantIdentity> resolveVariantIdentityForRuntime(LivingEntity entity) {
+		if (entity == null) return Optional.empty();
+		String fileKey = resolveRegionalDifficultyMobFileKey(entity);
+		if (fileKey.isBlank()) return Optional.empty();
+
+		String variantKey = readStoredVariantKeyForRuntime(entity, fileKey);
+		if (variantKey.isBlank()) {
+			if (!MobConfigManager.isEnabled() || !isMobFileEnabled(fileKey)) return Optional.empty();
+			variantKey = resolveConfiguredVariantKeyForRuntime(entity);
+		}
+		if (variantKey.isBlank()) return Optional.empty();
+		variantKey = normalizeKey(variantKey);
+
+		String nestedVariantKey = readNestedVariantTag(entity);
+		if (entity instanceof Creeper creeper
+			&& creeper.isPowered()
+			&& MobConfigManager.FILE_CREEPER.equals(variantKey)) {
+			variantKey = MobConfigManager.FIELD_CHARGED_CREEPER;
+		}
+		nestedVariantKey = normalizeKey(nestedVariantKey);
+
+		Identifier entityTypeId = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
+		if (entityTypeId == null) return Optional.empty();
+		// Canonical identity format: madoku-craft:mob/<entity namespace>/<entity path>/<profile>[/<nested profile>].
+		String variantPath = "mob/" + entityTypeId.getNamespace() + "/" + entityTypeId.getPath() + "/" + variantKey;
+		if (!nestedVariantKey.isBlank()) variantPath += "/" + nestedVariantKey;
+		Identifier variantId = Identifier.tryParse("madoku-craft:" + variantPath);
+		if (variantId == null) return Optional.empty();
+		return Optional.of(new EntityVariantIdentity(entityTypeId, variantId));
 	}
 
 	static boolean shouldApplyConfiguredComponentsForRuntime(LivingEntity entity) {
