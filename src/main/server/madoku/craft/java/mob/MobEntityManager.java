@@ -1747,7 +1747,7 @@ public final class MobEntityManager {
 
 	private static CachedFollowParentSettings resolveFollowParentSettings(Mob parent, boolean baby) {
 		FollowParentRuntimeKey runtimeKey = new FollowParentRuntimeKey(
-			parent.entityTags().hashCode(),
+			parent.getTags().hashCode(),
 			baby,
 			parent instanceof Creeper creeper && creeper.isPowered()
 		);
@@ -2384,7 +2384,7 @@ public final class MobEntityManager {
 			}
 		}
 		String prefix = "madoku-craft." + fileKey + ".variant:";
-		for (String tag : entity.entityTags()) {
+		for (String tag : entity.getTags()) {
 			if (tag != null && tag.startsWith(prefix)) {
 				String key = tag.substring(prefix.length()).trim().toLowerCase(Locale.ROOT);
 				if (!key.isBlank()) {
@@ -2401,7 +2401,7 @@ public final class MobEntityManager {
 		}
 		MobVariantAppearanceManager.invalidateRuntimeParticle(entity);
 		String prefix = "madoku-craft." + fileKey + ".variant:";
-		for (String tag : new ArrayList<>(entity.entityTags())) {
+		for (String tag : new ArrayList<>(entity.getTags())) {
 			if (tag != null && tag.startsWith(prefix)) {
 				entity.removeTag(tag);
 			}
@@ -2553,7 +2553,7 @@ public final class MobEntityManager {
 	}
 
 	private static boolean isBabyVariantEntity(LivingEntity entity) {
-		if (entity != null && entity.entityTags().contains(MOB_BABY_TAG)) {
+		if (entity != null && entity.getTags().contains(MOB_BABY_TAG)) {
 			return true;
 		}
 		if (entity instanceof Zombie zombie) {
@@ -2592,7 +2592,7 @@ public final class MobEntityManager {
 			return;
 		}
 		String existing = null;
-		for (String tag : child.entityTags()) {
+		for (String tag : child.getTags()) {
 			if (tag != null && tag.startsWith(MOB_PARENT_TAG_PREFIX)) {
 				existing = tag;
 				break;
@@ -2608,7 +2608,7 @@ public final class MobEntityManager {
 		if (child == null) {
 			return null;
 		}
-		for (String tag : child.entityTags()) {
+		for (String tag : child.getTags()) {
 			if (tag == null || !tag.startsWith(MOB_PARENT_TAG_PREFIX)) {
 				continue;
 			}
@@ -2631,7 +2631,7 @@ public final class MobEntityManager {
 		if (entity == null) {
 			return "";
 		}
-		for (String tag : entity.entityTags()) {
+		for (String tag : entity.getTags()) {
 			if (tag != null && tag.startsWith(NESTED_VARIANT_TAG_PREFIX)) {
 				String key = normalizeKey(tag.substring(NESTED_VARIANT_TAG_PREFIX.length()));
 				if (!key.isBlank()) {
@@ -2647,7 +2647,7 @@ public final class MobEntityManager {
 			return;
 		}
 		String existing = null;
-		for (String tag : entity.entityTags()) {
+		for (String tag : entity.getTags()) {
 			if (tag != null && tag.startsWith(NESTED_VARIANT_TAG_PREFIX)) {
 				existing = tag;
 				break;

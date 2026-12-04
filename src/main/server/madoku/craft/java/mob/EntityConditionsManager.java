@@ -5,7 +5,7 @@ import com.google.gson.JsonObject;
 import java.util.Collections;
 import java.util.Map;
 import java.util.WeakHashMap;
-import net.minecraft.world.entity.monster.Enderman;
+import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -185,7 +185,7 @@ public final class EntityConditionsManager {
 	}
 
 	private static boolean hasEyesLookedAtPlayer(LivingEntity entity, LivingEntity target) {
-		if (!(entity instanceof Enderman enderman)) {
+		if (!(entity instanceof EnderMan enderman)) {
 			return false;
 		}
 		if (target instanceof Player player) {
@@ -214,7 +214,7 @@ public final class EntityConditionsManager {
 		return false;
 	}
 
-	private static boolean isPlayerLookingAtEnderman(Enderman enderman, Player player) {
+	private static boolean isPlayerLookingAtEnderman(EnderMan enderman, Player player) {
 		return enderman.hasLineOfSight(player)
 			&& enderman.isLookingAtMe(player, 0.025D, true, false, enderman.getEyeY());
 	}

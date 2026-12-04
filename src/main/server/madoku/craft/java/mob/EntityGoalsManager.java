@@ -241,7 +241,7 @@ public final class EntityGoalsManager {
 
 	private static RuntimeGoalState resolveRuntimeGoalState(Mob mob) {
 		return new RuntimeGoalState(
-			mob.entityTags().hashCode(),
+			mob.getTags().hashCode(),
 			MobEntityManager.isBabyVariantEntityForRuntime(mob),
 			mob instanceof Creeper creeper && creeper.isPowered()
 		);

@@ -12,20 +12,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(targets = "net.minecraft.world.entity.animal.bee.Bee$BeeGrowCropGoal")
 public abstract class BeeGrowCropGoalDisableMixin {
-	@Shadow(aliases = {"this$0"})
+	@Shadow
 	@Final
-	private Bee this$0;
+	private Bee field_20373;
 
 	@Inject(method = "canBeeUse", at = @At("HEAD"), cancellable = true)
 	private void madokuCraft$disableVanillaGrowCropWhenPollinateCropsEnabled(CallbackInfoReturnable<Boolean> cir) {
-		if (EntityBehaviorsManager.BeeBehavior.isPollinateCropsEnabled(this.this$0)) {
+		if (EntityBehaviorsManager.BeeBehavior.isPollinateCropsEnabled(this.field_20373)) {
 			cir.setReturnValue(false);
 		}
 	}
 
 	@Inject(method = "canBeeContinueToUse", at = @At("HEAD"), cancellable = true)
 	private void madokuCraft$disableVanillaGrowCropContinuationWhenPollinateCropsEnabled(CallbackInfoReturnable<Boolean> cir) {
-		if (EntityBehaviorsManager.BeeBehavior.isPollinateCropsEnabled(this.this$0)) {
+		if (EntityBehaviorsManager.BeeBehavior.isPollinateCropsEnabled(this.field_20373)) {
 			cir.setReturnValue(false);
 		}
 	}

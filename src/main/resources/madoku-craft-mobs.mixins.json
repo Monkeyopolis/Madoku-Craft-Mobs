@@ -1,7 +1,7 @@
 {
   "required": true,
   "package": "madoku.craft.mixin",
-  "compatibilityLevel": "JAVA_25",
+  "compatibilityLevel": "JAVA_21",
   "mixins": [
     "mob.AbstractArrowDamageMixin",
     "mob.AbstractArrowFlameMixin",

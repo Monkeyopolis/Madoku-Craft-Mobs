@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(StartAttacking.class)
 public abstract class StartAttackingTargetMixin {
 	@Redirect(
-		method = "lambda$create$3",
+		method = "method_47123",
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/Mob;canAttack(Lnet/minecraft/world/entity/LivingEntity;)Z"

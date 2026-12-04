@@ -49,8 +49,7 @@ public final class CreeperVariantArmorLayer extends RenderLayer<CreeperRenderSta
 			packedLight,
 			OverlayTexture.NO_OVERLAY,
 			-8355712,
-			null,
-			state.outlineColor
+			null
 		);
 	}
 }

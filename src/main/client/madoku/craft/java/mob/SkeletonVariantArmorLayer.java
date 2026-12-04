@@ -56,12 +56,11 @@ public final class SkeletonVariantArmorLayer extends RenderLayer<SkeletonRenderS
 			model,
 			state,
 			poseStack,
-			RenderTypes.entityTranslucentCull(armor),
+			RenderTypes.entityTranslucent(armor),
 			packedLight,
 			OverlayTexture.NO_OVERLAY,
 			-1,
-			null,
-			state.outlineColor
+			null
 		);
 	}
 }

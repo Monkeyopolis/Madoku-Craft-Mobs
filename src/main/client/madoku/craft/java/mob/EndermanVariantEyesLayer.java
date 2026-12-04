@@ -40,7 +40,8 @@ public final class EndermanVariantEyesLayer extends EyesLayer<EndermanRenderStat
 			renderType,
 			packedLight,
 			OverlayTexture.NO_OVERLAY,
-			state.outlineColor
+			state.outlineColor,
+			null
 		);
 	}
 

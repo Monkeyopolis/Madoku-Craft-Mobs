@@ -18,7 +18,6 @@ import net.minecraft.world.entity.EntityReference;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
@@ -34,7 +33,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.NeutralMob;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.CrossbowAttackMob;
-import net.minecraft.world.entity.monster.Enderman;
+import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
 import net.minecraft.world.entity.monster.spider.Spider;
@@ -1952,7 +1951,7 @@ public final class EntityBehaviorsManager {
 			if (owner instanceof Drowned drowned && isRangedDrownedVariant(drowned)) {
 				return resolveTridentGroundClearTicks(drowned);
 			}
-			return trident.entityTags().contains(RANGED_TRIDENT_TAG) ? 300 : -1;
+			return trident.getTags().contains(RANGED_TRIDENT_TAG) ? 300 : -1;
 		}
 
 		private static boolean fireRangedDrownedTrident(Drowned drowned, LivingEntity target) {
@@ -2259,7 +2258,7 @@ public final class EntityBehaviorsManager {
 			if (charged == null || charged.isEmpty()) {
 				return false;
 			}
-			ItemStack projectileStack = charged.itemCopies().findFirst().orElse(ItemStack.EMPTY);
+			ItemStack projectileStack = charged.getItems().stream().findFirst().orElse(ItemStack.EMPTY);
 			if (projectileStack.isEmpty()) {
 				return false;
 			}
@@ -3895,7 +3894,7 @@ public final class EntityBehaviorsManager {
 		}
 
 		public static void applyHitTeleport(LivingEntity target, LivingEntity attacker) {
-			if (!(attacker instanceof Enderman enderman)
+			if (!(attacker instanceof EnderMan enderman)
 				|| target == null
 				|| target == enderman
 				|| !target.isAlive()
@@ -3932,14 +3931,14 @@ public final class EntityBehaviorsManager {
 			}
 		}
 
-		public static boolean isRandomTeleportEnabled(Enderman enderman) {
+		public static boolean isRandomTeleportEnabled(EnderMan enderman) {
 			ConfiguredBehavior configured = resolveConfiguredBehavior(enderman, RANDOM_TELEPORT);
 			return configured == null
 				|| readBoolean(configured.definition(), MobConfigManager.FIELD_ENABLED, true);
 		}
 
 		public static void applyBroadcastAnger(LivingEntity victim, LivingEntity attacker) {
-			if (!(victim instanceof Enderman source)
+			if (!(victim instanceof EnderMan source)
 				|| attacker == null
 				|| !attacker.isAlive()
 				|| MobFeatureAPIManager.isManagedPet(source)
@@ -3964,7 +3963,7 @@ public final class EntityBehaviorsManager {
 			long expiresAt = level.getGameTime() + durationTicks;
 			double radiusSquared = radius * radius;
 			AABB area = source.getBoundingBox().inflate(radius);
-			for (Enderman enderman : level.getEntitiesOfClass(Enderman.class, area,
+			for (EnderMan enderman : level.getEntitiesOfClass(EnderMan.class, area,
 				candidate -> candidate != null
 					&& candidate.isAlive()
 					&& !MobFeatureAPIManager.isManagedPet(candidate)
@@ -3979,7 +3978,7 @@ public final class EntityBehaviorsManager {
 			}
 			for (Map.Entry<UUID, BroadcastAngerState> entry : BROADCAST_ANGER_STATES.entrySet()) {
 				BroadcastAngerState state = entry.getValue();
-				Enderman enderman = state.enderman();
+				EnderMan enderman = state.enderman();
 				if (enderman == null || enderman.isRemoved()) {
 					BROADCAST_ANGER_STATES.remove(entry.getKey(), state);
 					continue;
@@ -4016,7 +4015,7 @@ public final class EntityBehaviorsManager {
 			BROADCAST_ANGER_STATES.clear();
 		}
 
-		private static void applyBroadcastAnger(Enderman enderman, LivingEntity target, long expiresAt) {
+		private static void applyBroadcastAnger(EnderMan enderman, LivingEntity target, long expiresAt) {
 			if (enderman instanceof NeutralMob neutral) {
 				neutral.setPersistentAngerTarget(EntityReference.of(target));
 				neutral.setPersistentAngerEndTime(expiresAt);
@@ -4039,7 +4038,7 @@ public final class EntityBehaviorsManager {
 				double y = target.getY() + target.getRandom().nextInt(3) - 1.0D;
 				double z = target.getZ() + Math.sin(angle) * distance;
 				if (isSafeTeleportPosition(target, level, x, y, z)
-					&& target.randomTeleport(x, y, z, true, BlockTags.ENDERMAN_DOES_NOT_TELEPORT_TO)) {
+					&& target.randomTeleport(x, y, z, true)) {
 					return true;
 				}
 			}
@@ -4055,13 +4054,11 @@ public final class EntityBehaviorsManager {
 
 			BlockPos destination = BlockPos.containing(x, y, z);
 			BlockPos above = destination.above();
-			return !level.getBlockState(destination).is(BlockTags.ENDERMAN_DOES_NOT_TELEPORT_TO)
-				&& !level.getBlockState(above).is(BlockTags.ENDERMAN_DOES_NOT_TELEPORT_TO)
-				&& level.getBlockState(destination).getCollisionShape(level, destination).isEmpty()
+			return level.getBlockState(destination).getCollisionShape(level, destination).isEmpty()
 				&& level.getBlockState(above).getCollisionShape(level, above).isEmpty();
 		}
 
-		private static ConfiguredBehavior resolveConfiguredBehavior(Enderman enderman, String key) {
+		private static ConfiguredBehavior resolveConfiguredBehavior(EnderMan enderman, String key) {
 			if (enderman == null || !MobEntityManager.isEnabled()) {
 				return null;
 			}
@@ -4079,7 +4076,7 @@ public final class EntityBehaviorsManager {
 			return new ConfiguredBehavior(readObject(behaviorRoot, key));
 		}
 
-		private static boolean isCorruptedEnderman(Enderman enderman) {
+		private static boolean isCorruptedEnderman(EnderMan enderman) {
 			if (!MobConfigManager.FILE_ENDERMAN.equals(MobEntityManager.resolveRuntimeMobFileKey(enderman))) {
 				return false;
 			}
@@ -4120,7 +4117,7 @@ public final class EntityBehaviorsManager {
 			}
 		}
 
-		private record BroadcastAngerState(Enderman enderman, UUID targetUuid, long expiresAt) {
+		private record BroadcastAngerState(EnderMan enderman, UUID targetUuid, long expiresAt) {
 		}
 
 		private record ConfiguredBehavior(JsonObject definition) {

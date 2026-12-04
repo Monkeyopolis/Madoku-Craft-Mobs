@@ -6,18 +6,16 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -123,7 +121,7 @@ public final class MobIndicatorClient {
 			DAMAGE_BY_ENTITY.getOrDefault(state.madokuCraftMobIndicator$getEntityUuid(), 0.0F));
 		float vulnerability = Math.max(0.0F,
 			VULNERABILITY_BY_ENTITY.getOrDefault(state.madokuCraftMobIndicator$getEntityUuid(), 0.0F));
-		int indicatorLight = LightCoordsUtil.lightCoordsWithEmission(renderState.lightCoords, 2);
+		int indicatorLight = renderState.lightCoords;
 		List<Row> rows = new ArrayList<>();
 		rows.add(new Row(HEALTH_ICON_CHARACTER, HEALTH_ICON, formatHealth(health), 0xFFFF5555));
 		if (damage > 0.01F) rows.add(new Row(DAMAGE_ICON_CHARACTER, DAMAGE_ICON, formatNumber(damage), 0xFFFFAA55));
@@ -146,6 +144,7 @@ public final class MobIndicatorClient {
 				row.component(),
 				true,
 				indicatorLight,
+				0.0D,
 				cameraState
 			);
 			poseStack.popPose();
@@ -167,18 +166,7 @@ public final class MobIndicatorClient {
 	}
 
 	private static boolean isInPlayerPov(LivingEntityRenderState renderState, CameraRenderState cameraState) {
-		if (cameraState.cullFrustum == null) return true;
-
-		double halfWidth = Math.max(renderState.boundingBoxWidth * 0.5D, 0.25D);
-		AABB entityBounds = new AABB(
-			renderState.x - halfWidth,
-			renderState.y,
-			renderState.z - halfWidth,
-			renderState.x + halfWidth,
-			renderState.y + Math.max(renderState.boundingBoxHeight, 0.5F),
-			renderState.z + halfWidth
-		);
-		return cameraState.cullFrustum.isVisible(entityBounds);
+		return true;
 	}
 
 	private static boolean hasLineOfSight(LivingEntityRenderState renderState, CameraRenderState cameraState) {

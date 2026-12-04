@@ -38,7 +38,8 @@ public final class SpiderVariantEyesLayer extends EyesLayer<LivingEntityRenderSt
 			renderType,
 			packedLight,
 			OverlayTexture.NO_OVERLAY,
-			state.outlineColor
+			state.outlineColor,
+			null
 		);
 	}
 
