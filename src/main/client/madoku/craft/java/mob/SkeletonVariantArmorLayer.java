@@ -8,12 +8,10 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.SkeletonRenderState;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.resources.Identifier;
 
-/** Renders a configured translucent frost overlay for skeleton variants. */
+/** Renders a configured frost overlay for skeleton variants. */
 public final class SkeletonVariantArmorLayer extends RenderLayer<SkeletonRenderState, SkeletonModel<SkeletonRenderState>> {
 	private final SkeletonModel<SkeletonRenderState> model;
 	private final String mobId;
@@ -32,7 +30,7 @@ public final class SkeletonVariantArmorLayer extends RenderLayer<SkeletonRenderS
 		String mobId
 	) {
 		super(parent);
-		model = new SkeletonModel<>(modelSet.bakeLayer(modelLayer));
+		this.model = new SkeletonModel<>(modelSet.bakeLayer(modelLayer));
 		this.mobId = mobId;
 	}
 
@@ -52,15 +50,6 @@ public final class SkeletonVariantArmorLayer extends RenderLayer<SkeletonRenderS
 		if (armor == null) {
 			return;
 		}
-		collector.order(1).submitModel(
-			model,
-			state,
-			poseStack,
-			RenderTypes.entityTranslucent(armor),
-			packedLight,
-			OverlayTexture.NO_OVERLAY,
-			-1,
-			null
-		);
+		coloredCutoutModelCopyLayerRender(model, armor, poseStack, collector, packedLight, state, -1, 1);
 	}
 }

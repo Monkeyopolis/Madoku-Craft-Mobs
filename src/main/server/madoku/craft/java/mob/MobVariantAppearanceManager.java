@@ -69,7 +69,8 @@ public final class MobVariantAppearanceManager {
 		if (mobId == null || variantKey == null || variantKey.isBlank()) {
 			return VariantAppearance.EMPTY;
 		}
-		return clientAppearances.getOrDefault(key(mobId, variantKey), VariantAppearance.EMPTY);
+		String lookupKey = key(mobId, variantKey);
+		return clientAppearances.getOrDefault(lookupKey, VariantAppearance.EMPTY);
 	}
 
 	private static String createServerSnapshot() {

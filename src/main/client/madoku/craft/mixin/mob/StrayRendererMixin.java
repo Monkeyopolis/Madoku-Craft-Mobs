@@ -48,7 +48,7 @@ public abstract class StrayRendererMixin {
 		MobRendererLayerManager.addIfAbsent(
 			layers,
 			SkeletonVariantArmorLayer.class,
-			new SkeletonVariantArmorLayer(parent, context.getModelSet(), ModelLayers.STRAY, "minecraft:stray")
+			new SkeletonVariantArmorLayer(parent, context.getModelSet(), ModelLayers.STRAY_OUTER_LAYER, "minecraft:stray")
 		);
 	}
 
@@ -64,8 +64,7 @@ public abstract class StrayRendererMixin {
 		if (!(state instanceof MobVariantRenderStateAccess access)) {
 			return;
 		}
-		String variantKey = access.madokuCraft$getVariantKey();
-		Identifier texture = MobAppearanceRenderManager.texture("minecraft:stray", variantKey);
+		Identifier texture = MobAppearanceRenderManager.texture("minecraft:stray", access.madokuCraft$getVariantKey());
 		if (texture != null) {
 			callbackInfo.setReturnValue(texture);
 		}

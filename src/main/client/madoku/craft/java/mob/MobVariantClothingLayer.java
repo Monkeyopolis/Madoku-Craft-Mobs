@@ -32,8 +32,12 @@ public final class MobVariantClothingLayer<S extends SkeletonRenderState, M exte
 		float yRot,
 		float xRot
 	) {
-		if (!(state instanceof MobVariantRenderStateAccess access)
-			|| MobAppearanceRenderManager.armor(mobId, access.madokuCraft$getVariantKey()) == null) {
+		if (!(state instanceof MobVariantRenderStateAccess access)) {
+			vanillaLayer.submit(poseStack, collector, packedLight, state, yRot, xRot);
+			return;
+		}
+		String variantKey = access.madokuCraft$getVariantKey();
+		if (MobAppearanceRenderManager.armor(mobId, variantKey) == null) {
 			vanillaLayer.submit(poseStack, collector, packedLight, state, yRot, xRot);
 		}
 	}

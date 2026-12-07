@@ -13,7 +13,7 @@ import net.minecraft.resources.Identifier;
 
 /** Spider eyes layer that can select a configured texture per render state. */
 public final class SpiderVariantEyesLayer extends EyesLayer<LivingEntityRenderState, SpiderModel> {
-	private static final Identifier DEFAULT_EYES = Identifier.withDefaultNamespace("textures/entity/spider/spider_eyes.png");
+	private static final Identifier DEFAULT_EYES = Identifier.withDefaultNamespace("textures/entity/spider_eyes.png");
 	private static final RenderType DEFAULT_RENDER_TYPE = RenderTypes.eyes(DEFAULT_EYES);
 
 	public SpiderVariantEyesLayer(RenderLayerParent<LivingEntityRenderState, SpiderModel> parent) {

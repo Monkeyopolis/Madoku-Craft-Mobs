@@ -1,7 +1,6 @@
 package madoku.craft.mixin.mob;
 
 import madoku.craft.java.mob.MobEntityManager;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,7 +12,6 @@ public abstract class ZombieSpawnAttributesMixin {
 	@Inject(method = "handleAttributes", at = @At("HEAD"), cancellable = true)
 	private void madokuCraft$overrideVanillaSpawnAttributes(
 		float specialMultiplier,
-		EntitySpawnReason spawnReason,
 		CallbackInfo ci
 	) {
 		Zombie zombie = (Zombie) (Object) this;
