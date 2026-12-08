@@ -1,21 +1,42 @@
-## Madoku Craft: Mobs
+## Overview:
 
-Madoku Craft: Mobs is a configurable MOB system.
-It allows users to customize MOBs their specific needs.
-This system scales MOBs depending on the Gamemode and Region they're in.
-Certain MOBs were also modified to behave differently.
+Madoku Craft: Mobs allows a mob's stats to scale through time, biome, and structure.
+It also modifies and adds certain mechanics to certain mobs.
 
-## Dependencies
+## Dependencies:
 
 - Fabric API
-- Madoku Craft API
+- Madoku Craft: Core
 
-## Implementation
+## Features:
 
-This MOD by default adjusts the stats of MOBs.
-It also adds and removes certain Behaviors from MOBs.
-Zombies no longer spawn reinforcements or spawn with Equipment.
-Skeletons and Pillagers now uses a accuracy mechanic, which makes them either entirely miss, or shoot a homing arrow.
-Creepers now have a chance to Greif instead of always destroying blocks.
-A MOB's stats can Scale based on the in-game Days, Biome and Structure they spawned in.
-There are many changed mechanics that you can customize via the CONFIG file.
+**Entities:**
+
+- You can customize a mob entity's stats, behaviors, and scaling.
+- You can also create new variants for mobs in the config files.
+
+**Regional Difficulty:**
+
+- Mobs scale based on the amount of time has passed in-game, the structure they spawned in, and the biome they spawned in.
+- Mob scaling affects their health, armor, movement speed, damage, and other stats.
+
+**World Difficulty:**
+
+- Mobs scale based on the world difficulty, which affects their health, armor, movement speed, damage, and other stats.
+- You can adjust the world difficulty in your world's difficulty setting, the mod is balanced around normal difficulty.
+
+**Special Behaviors:**
+
+- Skeletons have an accuracy mechanic, allowing them to miss or land a direct hit.
+- Creepers were adjusted to not greif based on chance.
+- Bees now search for crops in order to fertilize them.
+- Spiders were adjusted to be smaller, their size scales with regional and world difficulty.
+- Ranged drowned mobs also have an accuracy mechanic.
+
+**Mob Indicator:**
+
+- Displays a mob's health, damage, armor, and debuffs.
+
+**Elite Variants**
+
+- Certain mobs have elite variants with unique behaviors and appearance.
