@@ -21,7 +21,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -367,7 +366,7 @@ public final class MobRegionalDifficultyManager {
 	}
 
 	public static double resolveMobAttackAccuracyScaling(Mob mob, double baseAccuracy) {
-		double sanitizedBase = Mth.clamp(baseAccuracy, 0.0D, 1.0D);
+		double sanitizedBase = Math.clamp(baseAccuracy, 0.0D, 1.0D);
 		if (!MobEntityManager.isDifficultyScalingEligible(mob) || !isEnabled()) {
 			return sanitizedBase;
 		}
@@ -383,7 +382,7 @@ public final class MobRegionalDifficultyManager {
 		StatModes modes = resolvedIncrements.modes();
 		double addition = resolveScaledAddition(sanitizedBase, increments.attackAccuracy(), modes.attackAccuracyMode(), totalAdjustment);
 		double resolved = sanitizedBase + addition;
-		return Mth.clamp(MobConfigManager.roundDifficultyScaleValue(resolved), 0.0D, 1.0D);
+		return Math.clamp(MobConfigManager.roundDifficultyScaleValue(resolved), 0.0D, 1.0D);
 	}
 
 	private static void loadConfig() {
@@ -730,7 +729,7 @@ public final class MobRegionalDifficultyManager {
 		try {
 			return world.structureManager().getStructureWithPieceAt(pos, predicate);
 		} catch (RuntimeException exception) {
-			return StructureStart.INVALID_START;
+			return null;
 		}
 	}
 
@@ -744,7 +743,7 @@ public final class MobRegionalDifficultyManager {
 	}
 
 	private static boolean isValidStructureStart(StructureStart start) {
-		return start != null && start != StructureStart.INVALID_START && start.isValid();
+		return start != null && !start.getPieces().isEmpty();
 	}
 
 	private static Identifier resolveStructureId(ServerLevel world, StructureStart start) {

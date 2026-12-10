@@ -17,7 +17,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -988,7 +987,7 @@ public final class MobEntityManager {
 			level.explode(source, x, y, z, vanillaPower, vanillaInteraction);
 			return;
 		}
-		double chance = Mth.clamp(
+		double chance = Math.clamp(
 			resolveDifficultyAdjustedValue(
 				level.getDifficulty(),
 				isHardcoreWorld(level),
@@ -1027,7 +1026,7 @@ public final class MobEntityManager {
 		}
 		Double griefPower = readOptionalDouble(mobExplode, MobConfigManager.FIELD_GREIF_POWER);
 		return (float) (Math.max(0.0F, fallbackRadius)
-			* Mth.clamp(griefPower == null ? 0.5D : griefPower, 0.0D, 1.0D));
+			* Math.clamp(griefPower == null ? 0.5D : griefPower, 0.0D, 1.0D));
 	}
 
 	public static float resolveFixedPlayerExplosionDamage(Creeper creeper, float fallbackExplosionRadius) {
@@ -1545,7 +1544,7 @@ public final class MobEntityManager {
 			return;
 		}
 		instance.removeModifiers();
-		instance.setBaseValue(Mth.clamp(chance, 0.0D, 1.0D));
+		instance.setBaseValue(Math.clamp(chance, 0.0D, 1.0D));
 	}
 
 	static void configureZombieReinforcementsForRuntime(
@@ -1568,7 +1567,7 @@ public final class MobEntityManager {
 			JsonObject settings = configured.getAsJsonObject();
 			enabled = readBoolean(settings, MobConfigManager.FIELD_ENABLED, false);
 			Double configuredChance = readOptionalDouble(settings, MobConfigManager.FIELD_CHANCE);
-			chance = Mth.clamp(
+			chance = Math.clamp(
 				configuredChance == null
 					? DEFAULT_ZOMBIE_REINFORCEMENT_CHANCE
 					: configuredChance,
@@ -2962,7 +2961,7 @@ public final class MobEntityManager {
 		if (value == null || !Double.isFinite(value)) {
 			return null;
 		}
-		return Mth.clamp(value, min, max);
+		return Math.clamp(value, min, max);
 	}
 
 	private static Entity spawnConfiguredJockeyPartner(

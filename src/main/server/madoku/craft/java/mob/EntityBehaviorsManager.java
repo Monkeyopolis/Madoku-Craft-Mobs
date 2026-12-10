@@ -1262,7 +1262,7 @@ public final class EntityBehaviorsManager {
 		}
 
 		private static double resolveScaledAttackAccuracy(double base, Difficulty difficulty, boolean hardcore) {
-			return Mth.clamp(resolveDifficultyAdjustedValue(difficulty, hardcore, Mth.clamp(base, 0.0D, 1.0D), 0.05D, 0.0D), 0.0D, 1.0D);
+			return Math.clamp(resolveDifficultyAdjustedValue(difficulty, hardcore, Math.clamp(base, 0.0D, 1.0D), 0.05D, 0.0D), 0.0D, 1.0D);
 		}
 
 		private static double resolveDifficultyAdjustedValue(Difficulty difficulty, boolean hardcore, double baseValue, double step, double minimum) {
@@ -1301,7 +1301,7 @@ public final class EntityBehaviorsManager {
 			if (desired.lengthSqr() <= 1.0E-6D) {
 				return new ShotVector(desired, true);
 			}
-			double clampedAccuracy = Mth.clamp(accuracy, 0.0D, 1.0D);
+			double clampedAccuracy = Math.clamp(accuracy, 0.0D, 1.0D);
 			if (skeleton.getRandom().nextDouble() <= clampedAccuracy) {
 				return new ShotVector(desired, true);
 			}
@@ -1321,7 +1321,7 @@ public final class EntityBehaviorsManager {
 			if (lateral.lengthSqr() > 1.0E-6D) {
 				lateral = lateral.normalize();
 			}
-			double missFactor = 1.0D - Mth.clamp(attackAccuracy, 0.0D, 1.0D);
+			double missFactor = 1.0D - Math.clamp(attackAccuracy, 0.0D, 1.0D);
 			double sideSign = shooter.getRandom().nextBoolean() ? -1.0D : 1.0D;
 			double lateralStrength = Mth.lerp(missFactor, 1.4D, 2.4D);
 			double verticalStrength = Mth.lerp(missFactor, 0.25D, 0.9D) * (shooter.getRandom().nextBoolean() ? -1.0D : 1.0D);
@@ -1990,7 +1990,7 @@ public final class EntityBehaviorsManager {
 			boolean homing = false;
 			boolean homingEligible = drowned.distanceToSqr(target) > MIN_DROWNED_TRIDENT_HOMING_DISTANCE_SQR;
 			if (desired.lengthSqr() > 1.0E-6D) {
-				double clampedAccuracy = Mth.clamp(accuracy, 0.0D, 1.0D);
+				double clampedAccuracy = Math.clamp(accuracy, 0.0D, 1.0D);
 				if (drowned.getRandom().nextDouble() > clampedAccuracy) {
 					shot = resolveMissVector(desired.x, desired.y, desired.z, clampedAccuracy, drowned);
 				} else if (homingEligible) {
@@ -2015,7 +2015,7 @@ public final class EntityBehaviorsManager {
 			double accuracy = resolveScaledAttackAccuracy(baseAccuracy, drowned.level().getDifficulty(), isHardcoreWorld(drowned.level()));
 			accuracy = MobRegionalDifficultyManager.resolveMobAttackAccuracyScaling(drowned, accuracy);
 			accuracy = MobFeatureAPIManager.reduceHostileRangedAccuracy(target, accuracy);
-			return Mth.clamp(accuracy, 0.0D, 1.0D);
+			return Math.clamp(accuracy, 0.0D, 1.0D);
 		}
 
 		private static double resolveTridentRangedDamage(Drowned drowned, double baseDamage) {
@@ -2082,7 +2082,7 @@ public final class EntityBehaviorsManager {
 				lateral = normalized.cross(new Vec3(1.0D, 0.0D, 0.0D));
 			}
 			lateral = lateral.normalize();
-			double missFactor = 1.0D - Mth.clamp(attackAccuracy, 0.0D, 1.0D);
+			double missFactor = 1.0D - Math.clamp(attackAccuracy, 0.0D, 1.0D);
 			double sideSign = shooter.getRandom().nextBoolean() ? -1.0D : 1.0D;
 			double lateralStrength = Mth.lerp(missFactor, 1.4D, 2.4D);
 			double verticalStrength = Mth.lerp(missFactor, 0.25D, 0.9D) * (shooter.getRandom().nextBoolean() ? -1.0D : 1.0D);
@@ -2097,7 +2097,7 @@ public final class EntityBehaviorsManager {
 		}
 
 		private static double resolveScaledAttackAccuracy(double base, Difficulty difficulty, boolean hardcore) {
-			return Mth.clamp(resolveDifficultyAdjustedValue(difficulty, hardcore, Mth.clamp(base, 0.0D, 1.0D), 0.05D, 0.0D), 0.0D, 1.0D);
+			return Math.clamp(resolveDifficultyAdjustedValue(difficulty, hardcore, Math.clamp(base, 0.0D, 1.0D), 0.05D, 0.0D), 0.0D, 1.0D);
 		}
 
 		private static double resolveDifficultyAdjustedValue(Difficulty difficulty, boolean hardcore, double baseValue, double step, double minimum) {
@@ -2404,7 +2404,7 @@ public final class EntityBehaviorsManager {
 				case NORMAL -> 0;
 				case HARD -> hardcore ? 2 : 1;
 			};
-			return Mth.clamp(base + (0.05D * tier), 0.0D, 1.0D);
+			return Math.clamp(base + (0.05D * tier), 0.0D, 1.0D);
 		}
 
 		private static ShotVector resolveShotVector(Mob mob, AbstractArrow arrow, LivingEntity target, double accuracy) {
@@ -2416,7 +2416,7 @@ public final class EntityBehaviorsManager {
 			if (desired.lengthSqr() <= 1.0E-6D) {
 				return new ShotVector(desired, true);
 			}
-			double clampedAccuracy = Mth.clamp(accuracy, 0.0D, 1.0D);
+			double clampedAccuracy = Math.clamp(accuracy, 0.0D, 1.0D);
 			if (mob.getRandom().nextDouble() <= clampedAccuracy) {
 				return new ShotVector(desired, true);
 			}
@@ -3145,7 +3145,7 @@ public final class EntityBehaviorsManager {
 		}
 
 		private static double resolveScaledAttackAccuracy(double base, Difficulty difficulty, boolean hardcore) {
-			return Mth.clamp(resolveDifficultyAdjustedValue(difficulty, hardcore, Mth.clamp(base, 0.0D, 1.0D), 0.05D, 0.0D), 0.0D, 1.0D);
+			return Math.clamp(resolveDifficultyAdjustedValue(difficulty, hardcore, Math.clamp(base, 0.0D, 1.0D), 0.05D, 0.0D), 0.0D, 1.0D);
 		}
 
 		private static double resolveDifficultyAdjustedValue(Difficulty difficulty, boolean hardcore, double baseValue, double step, double minimum) {
@@ -3184,7 +3184,7 @@ public final class EntityBehaviorsManager {
 			if (desired.lengthSqr() <= 1.0E-6D) {
 				return new ShotVector(desired, true);
 			}
-			double clampedAccuracy = Mth.clamp(accuracy, 0.0D, 1.0D);
+			double clampedAccuracy = Math.clamp(accuracy, 0.0D, 1.0D);
 			if (skeleton.getRandom().nextDouble() <= clampedAccuracy) {
 				return new ShotVector(desired, true);
 			}
@@ -3204,7 +3204,7 @@ public final class EntityBehaviorsManager {
 			if (lateral.lengthSqr() > 1.0E-6D) {
 				lateral = lateral.normalize();
 			}
-			double missFactor = 1.0D - Mth.clamp(attackAccuracy, 0.0D, 1.0D);
+			double missFactor = 1.0D - Math.clamp(attackAccuracy, 0.0D, 1.0D);
 			double sideSign = shooter.getRandom().nextBoolean() ? -1.0D : 1.0D;
 			double lateralStrength = Mth.lerp(missFactor, 1.4D, 2.4D);
 			double verticalStrength = Mth.lerp(missFactor, 0.25D, 0.9D) * (shooter.getRandom().nextBoolean() ? -1.0D : 1.0D);
@@ -3699,7 +3699,7 @@ public final class EntityBehaviorsManager {
 		}
 
 		private static double resolveScaledAttackAccuracy(double base, Difficulty difficulty, boolean hardcore) {
-			return Mth.clamp(resolveDifficultyAdjustedValue(difficulty, hardcore, Mth.clamp(base, 0.0D, 1.0D), 0.05D, 0.0D), 0.0D, 1.0D);
+			return Math.clamp(resolveDifficultyAdjustedValue(difficulty, hardcore, Math.clamp(base, 0.0D, 1.0D), 0.05D, 0.0D), 0.0D, 1.0D);
 		}
 
 		private static double resolveDifficultyAdjustedValue(Difficulty difficulty, boolean hardcore, double baseValue, double step, double minimum) {
@@ -3738,7 +3738,7 @@ public final class EntityBehaviorsManager {
 			if (desired.lengthSqr() <= 1.0E-6D) {
 				return new ShotVector(desired, true);
 			}
-			double clampedAccuracy = Mth.clamp(accuracy, 0.0D, 1.0D);
+			double clampedAccuracy = Math.clamp(accuracy, 0.0D, 1.0D);
 			if (skeleton.getRandom().nextDouble() <= clampedAccuracy) {
 				return new ShotVector(desired, true);
 			}
@@ -3758,7 +3758,7 @@ public final class EntityBehaviorsManager {
 			if (lateral.lengthSqr() > 1.0E-6D) {
 				lateral = lateral.normalize();
 			}
-			double missFactor = 1.0D - Mth.clamp(attackAccuracy, 0.0D, 1.0D);
+			double missFactor = 1.0D - Math.clamp(attackAccuracy, 0.0D, 1.0D);
 			double sideSign = shooter.getRandom().nextBoolean() ? -1.0D : 1.0D;
 			double lateralStrength = Mth.lerp(missFactor, 1.4D, 2.4D);
 			double verticalStrength = Mth.lerp(missFactor, 0.25D, 0.9D) * (shooter.getRandom().nextBoolean() ? -1.0D : 1.0D);
@@ -3811,7 +3811,7 @@ public final class EntityBehaviorsManager {
 				return;
 			}
 
-			double chance = Mth.clamp(readDouble(familySpawn, MobConfigManager.FIELD_CHANCE, 0.0D), 0.0D, 1.0D);
+			double chance = Math.clamp(readDouble(familySpawn, MobConfigManager.FIELD_CHANCE, 0.0D), 0.0D, 1.0D);
 			if (world.getRandom().nextDouble() >= chance) {
 				return;
 			}
@@ -4665,7 +4665,7 @@ public final class EntityBehaviorsManager {
 		}
 
 		private static double resolveScaledAttackAccuracy(double base, Difficulty difficulty, boolean hardcore) {
-			return Mth.clamp(resolveDifficultyAdjustedValue(difficulty, hardcore, Mth.clamp(base, 0.0D, 1.0D), 0.05D, 0.0D), 0.0D, 1.0D);
+			return Math.clamp(resolveDifficultyAdjustedValue(difficulty, hardcore, Math.clamp(base, 0.0D, 1.0D), 0.05D, 0.0D), 0.0D, 1.0D);
 		}
 
 		private static double resolveDifficultyAdjustedValue(Difficulty difficulty, boolean hardcore, double baseValue, double step, double minimum) {
@@ -4704,7 +4704,7 @@ public final class EntityBehaviorsManager {
 			if (desired.lengthSqr() <= 1.0E-6D) {
 				return new ShotVector(desired, true);
 			}
-			double clampedAccuracy = Mth.clamp(accuracy, 0.0D, 1.0D);
+			double clampedAccuracy = Math.clamp(accuracy, 0.0D, 1.0D);
 			if (skeleton.getRandom().nextDouble() <= clampedAccuracy) {
 				return new ShotVector(desired, true);
 			}
@@ -4724,7 +4724,7 @@ public final class EntityBehaviorsManager {
 			if (lateral.lengthSqr() > 1.0E-6D) {
 				lateral = lateral.normalize();
 			}
-			double missFactor = 1.0D - Mth.clamp(attackAccuracy, 0.0D, 1.0D);
+			double missFactor = 1.0D - Math.clamp(attackAccuracy, 0.0D, 1.0D);
 			double sideSign = shooter.getRandom().nextBoolean() ? -1.0D : 1.0D;
 			double lateralStrength = Mth.lerp(missFactor, 1.4D, 2.4D);
 			double verticalStrength = Mth.lerp(missFactor, 0.25D, 0.9D) * (shooter.getRandom().nextBoolean() ? -1.0D : 1.0D);
